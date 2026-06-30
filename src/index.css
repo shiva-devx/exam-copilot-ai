@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-display: "Playfair Display", "Lora", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Editorial Theme: We invert slate entirely so dark utilities become light cream, light utilities become dark charcoal ink! */
+  --color-slate-50: #100F0D;      /* Inverted: deepest rich ink for high emphasis */
+  --color-slate-100: #1E1C18;     /* Inverted: main body dark ink text */
+  --color-slate-200: #2F2C26;     /* Inverted: charcoal gray text */
+  --color-slate-300: #4A463D;     /* Inverted: medium dark text */
+  --color-slate-400: #6B6557;     /* Inverted: muted text */
+  --color-slate-500: #8C8471;     /* Inverted: secondary metadata */
+  --color-slate-600: #AAA18D;     /* Inverted: heavy borders/dividers */
+  --color-slate-700: #C2BAA6;     /* Inverted: medium borders */
+  --color-slate-800: #DDD6C5;     /* Inverted: subtle divider borders */
+  --color-slate-850: #E6E0D2;     /* Inverted: card border or hover bg */
+  --color-slate-900: #EFEBE0;     /* Inverted: card background cream */
+  --color-slate-950: #FAF8F3;     /* Inverted: page background luxurious cream */
+
+  /* Inverted grays for perfect fallback consistency */
+  --color-gray-50: #0F0E0D;
+  --color-gray-100: #1D1C1B;
+  --color-gray-200: #2C2B29;
+  --color-gray-300: #4A4844;
+  --color-gray-400: #6B6862;
+  --color-gray-500: #8C8880;
+  --color-gray-600: #AAA69E;
+  --color-gray-700: #C2BEB6;
+  --color-gray-800: #DDD9D2;
+  --color-gray-950: #FAF9F6;
+
+  /* Elegant Editorial Accents: Flat pitch-black as primary, terracotta rust & olive green as elegant details */
+  --color-indigo-50: #100F0D;       /* Contrast ink text */
+  --color-indigo-100: #1E1C18;      /* Body ink text */
+  --color-indigo-200: #2F2C26;      /* Charcoal gray text */
+  --color-indigo-300: #C14A29;      /* Classy warm terracotta / rust accent */
+  --color-indigo-400: #4F5E3C;      /* Classy muted olive green accent */
+  --color-indigo-500: #1E1C18;      /* Hover bg: near-black */
+  --color-indigo-600: #121212;      /* MAIN ACCENT: Flat Pitch Black for buttons & branding */
+  --color-indigo-700: #2F2C26;
+  --color-indigo-800: #EBE5D8;      /* Cream card accent hover */
+  --color-indigo-900: #FAF8F3;      /* Cream page background tint */
+  --color-indigo-950: #FAF8F3;      /* Cream page background tint */
+
+  /* Additional utility colors */
+  --color-black-ink: #121212;
+  --color-paper-light: #FAF8F3;
+  --color-paper-dark: #EFEBE0;
+  --color-border-stone: #E1DBD0;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF8F3;
+    color: #1E1C18;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Make sure headings inside normal text flow use display font */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom Scrollbar styled as a minimal Editorial design */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F3;
+  border-left: 1px solid #E1DBD0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C2BAA6;
+  border-radius: 4px;
+  border: 2px solid #FAF8F3;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #AAA18D;
+}
+
+/* Custom rich animations for transition elements */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 
+  Editorial Cascade:
+  All elements styled with `.text-white` inside our light paper layout elements (like main scroll body, cards)
+  must cascade to deep charcoal ink `#100F0D` so they don't render as invisible white-on-cream text.
+  We explicitly exempt active buttons with `.bg-indigo-600` or `.bg-indigo-500` and special badges.
+*/
+main .text-white:not(.bg-indigo-600 *):not(.bg-indigo-500 *):not(.bg-emerald-600 *):not(.bg-rose-500 *):not(.bg-rose-600 *):not(.bg-emerald-500 *):not(.bg-amber-500 *):not(.bg-amber-600 *),
+.bg-slate-950 .text-white:not(.bg-indigo-600 *):not(.bg-indigo-500 *),
+.bg-slate-900 .text-white:not(.bg-indigo-600 *):not(.bg-indigo-500 *),
+.bg-slate-850 .text-white:not(.bg-indigo-600 *):not(.bg-indigo-500 *),
+.bg-slate-800 .text-white:not(.bg-indigo-600 *):not(.bg-indigo-500 *),
+.bg-gray-900 .text-white:not(.bg-indigo-600 *) {
+  color: #100F0D !important;
+}
+
+/* Ensure that actual buttons with solid black (indigo-600) backgrounds keep their white text visible! */
+.bg-indigo-600 .text-white,
+.bg-indigo-600.text-white,
+button.bg-indigo-600,
+button.bg-indigo-600 *,
+.bg-indigo-500 .text-white,
+.bg-indigo-500.text-white {
+  color: #FAF8F3 !important;
+}
+
+/* Micro-editorial double-borders and elegant print rules */
+.border-editorial-double {
+  border-bottom: 4px double #C2BAA6;
+}
+
+.border-editorial-thin {
+  border: 1px solid #C2BAA6;
+}

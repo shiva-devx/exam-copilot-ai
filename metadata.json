@@ -1,0 +1,6 @@
+{
+  "name": "Exam Copilot AI",
+  "description": "An AI-powered exam preparation assistant that analyzes study materials, generates personalized study plans, designs custom revision notes, and provides interactive tutoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
